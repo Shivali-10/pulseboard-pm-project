@@ -12,6 +12,7 @@
 | **Executive PRD (Published in Notion)** | https://bead-tithonia-9d2.notion.site/PulseBoard-v1-0-Product-Requirements-Document-PRD-71fdc1627a3f83c6b936815101305f52 |
 | **8-Week Agile Gantt Timeline & Roadmap (Published in Notion)** | https://bead-tithonia-9d2.notion.site/43fdc1627a3f80c3a3cef1ab4bd6b5d7 |
 | **Linear Project, 4 Milestones & 13 Sprint Issues** | https://linear.app/pulseboard-shivali/project/pulseboard-v10-ai-feedback-and-rice-platform-6eb8542dd498/overview |
+| **Jira Scrum Board & 8-Week Timeline (4 Epics + 13 Stories)** | https://shivaliv691.atlassian.net/jira/software/projects/PB/boards/2/timeline |
 | **Markdown PRD + Mermaid Gantt Chart (GitHub)** | [`docs/PRD-PulseBoard.md`](docs/PRD-PulseBoard.md) |
 
 ---
@@ -28,7 +29,10 @@ Product teams drown in 500+ scattered app store reviews, support tickets, and us
 
 ---
 
-## Live Tool Visualizations (Notion & Linear Gantt Timelines)
+## Live Tool Visualizations (Jira, Linear & Notion Gantt Timelines)
+
+### Jira — 8-Week Scrum Epic Timeline (`PB-1` to `PB-4`, 17 Issues)
+![Jira 8-Week Scrum Gantt Timeline](assets/jira-gantt-timeline.png)
 
 ### Linear — 8-Week Project Timeline & Milestones (`M1–M4`)
 ![Linear 8-Week Roadmap Timeline](assets/linear-roadmap-timeline.png)
