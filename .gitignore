@@ -1,0 +1,6 @@
+# Keep personal CV & interview prep guide private (not pushed to public GitHub)
+CV-AND-INTERVIEW-GUIDE.md
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

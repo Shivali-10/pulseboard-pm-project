@@ -1,0 +1,7 @@
+step_order,screen_name,users_reached
+1,App_Install,1000
+2,Signup_Screen,680
+3,OTP_Screen,350
+4,Repo_Import_Screen,210
+5,Dashboard_Screen,175
+6,Core_Action_Complete,150

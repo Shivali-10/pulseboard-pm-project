@@ -1,0 +1,14 @@
+feedback_id,source,screen_tag,rating,text
+FB-001,Play Store,OTP_Screen,1,Login takes forever and the OTP SMS never arrives within 60 seconds so I gave up.
+FB-002,Zendesk,OTP_Screen,1,Tried logging in 4 times today; OTP expired before I could type it in.
+FB-003,App Store,OTP_Screen,2,Great idea but slow login and broken OTP resend button made me quit onboarding.
+FB-004,In-App,OTP_Screen,1,Stuck on OTP verification screen for 3 minutes. Please add Google login or faster OTP.
+FB-005,Zendesk,Repo_Import_Screen,2,Importing our monorepo hung at 80% with no error message or cancel button.
+FB-006,GitHub Issue,Repo_Import_Screen,2,Large repository import timed out silently on Workspace Setup screen.
+FB-007,In-App,Repo_Import_Screen,2,Waited 4 minutes on Repo Import screen; had no idea if indexing crashed or was still running.
+FB-008,Play Store,Billing_Screen,1,Payment page charged my UPI twice when I tapped retry after timeout.
+FB-009,Zendesk,Billing_Screen,1,Invoice PDF download throws a 500 error on the Billing screen.
+FB-010,App Store,Dashboard_Screen,3,Dashboard looks clean but takes 9 seconds to load analytics charts on mobile data.
+FB-011,In-App,Dashboard_Screen,3,Charts freeze briefly when switching date filters on the Dashboard screen.
+FB-012,App Store,Export_Screen,4,Would love 1-click export straight to Linear and Jira instead of copying text manually.
+FB-013,Zendesk,Export_Screen,4,Please add CSV export for Jira sprint planning; our PM team needs this every Monday.

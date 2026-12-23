@@ -1,0 +1,5 @@
+Milestone_Name,Timeline_Window,Jira_Sprint,Linear_Cycle,Owner,Status,Figma_Link_Status,Key_Decision_Or_Risk,Exit_KPI
+M1: Data & Design Foundation,Weeks 1–2,Sprint 1,Cycle 1: Foundation,PM + Design + Backend,Complete,Signed Off (4 Frames),Enforced local PII scrubbing before AI clustering to ensure privacy compliance,500-row ingest <3s & 0 PII leaks
+M2: Verified AI Clustering Engine,Weeks 3–4,Sprint 2,Cycle 2: AI Core,AI/ML Eng + Frontend,In Progress,In Dev Handoff,Added deterministic substring/entailment check so ungrounded LLM claims are quarantined,Quote-verification precision >=95%
+M3: Funnel Drop-Off & RICE Ranker,Weeks 5–6,Sprint 3,Cycle 3: Analytics & RICE,Data/SQL + Frontend,Planned,Ready for Dev,Joined complaint screen_tag to SQL funnel logs so RICE Reach reflects true activation loss,100% SQL reconciliation & <50ms re-rank
+M4: Integrations & Beta Launch,Weeks 7–8,Sprint 4,Cycle 4: Launch & QA,Full Stack + QA + PM,Planned,QA Checklist Ready,Scoped v1 integrations to CSV/JSON + Markdown export to ship in 8 weeks (OAuth sync in v1.1),>=65% beta activation & >=4 tickets/PM/mo

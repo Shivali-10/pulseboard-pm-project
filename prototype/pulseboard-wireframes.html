@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseBoard — PM Interactive Prototype, Wireframes &amp; Agile Timeline (Jira / Linear / Notion / Figma)</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --panel: #111827;
+      --card: #161f32;
+      --hover: #1e293b;
+      --border: #25334a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; min-height: 100vh; }
+
+    .topbar {
+      background: #0d1422;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-family: var(--mono); color: #fff; font-size: 14px;
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; }
+    .brand small { font-size: 11.5px; color: var(--muted); display: block; }
+
+    .tabs {
+      display: flex; gap: 4px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 10px; padding: 4px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: var(--blue); color: #fff; }
+
+    .view { display: none; padding: 20px 24px; max-width: 1440px; margin: 0 auto; }
+    .view.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 1000px) { .grid-2, .grid-2-eq { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+    .panel-head {
+      padding: 11px 15px; border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+    }
+    .panel-body { padding: 15px; }
+
+    .badge {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      font-family: var(--mono); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .b-green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+    .b-red { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.38); }
+    .b-amber { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
+    .b-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+    .b-purple { background: rgba(139,92,246,0.16); color: #c084fc; border: 1px solid rgba(139,92,246,0.35); }
+
+    .btn {
+      border: 1px solid #354764; background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--blue); background: var(--hover); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* Cluster Cards */
+    .cluster-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 14px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s;
+    }
+    .cluster-card:hover { border-color: #46608a; background: var(--hover); }
+    .cluster-card.selected { border-color: var(--blue); background: rgba(59,130,246,0.12); }
+    .cluster-card.quarantined { border-left: 3px solid var(--amber); }
+
+    .quote-box {
+      background: #0c1220; border: 1px solid var(--border); border-left: 3px solid var(--cyan);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 9px; font-size: 12.5px;
+    }
+    .quote-meta { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 4px; display: flex; justify-content: space-between; }
+
+    .export-preview {
+      background: #080d17; border: 1px solid var(--border); border-radius: 8px;
+      padding: 11px; font-family: var(--mono); font-size: 11.5px; color: #93c5fd;
+      white-space: pre-wrap; margin-top: 10px; display: none;
+    }
+    .export-preview.visible { display: block; }
+
+    /* Funnel Bars */
+    .funnel-step {
+      display: grid; grid-template-columns: 185px 1fr 125px; gap: 12px; align-items: center;
+      margin-bottom: 11px; font-size: 12.5px;
+    }
+    .bar-bg { height: 22px; background: #0b111e; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fg { height: 100%; border-radius: 7px; display: flex; align-items: center; padding-left: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #fff; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; padding: 9px 10px; background: #0e1625; color: var(--muted); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    td { padding: 10px; border-bottom: 1px solid var(--border); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--hover); }
+    tbody tr.active-row { background: rgba(59,130,246,0.14); }
+
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; background: #0b111e; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 9px; border-radius: 7px; font-family: var(--mono); font-size: 13px;
+    }
+
+    /* Timeline Gantt-Style Grid */
+    .timeline-grid {
+      display: grid; grid-template-columns: 260px repeat(8, 1fr);
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 12px;
+    }
+    .tl-head {
+      background: #0e1625; padding: 9px 8px; font-weight: 700; color: var(--muted);
+      border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center;
+    }
+    .tl-head:first-child { text-align: left; padding-left: 12px; }
+    .tl-label {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .tl-cells {
+      grid-column: span 8;
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      border-bottom: 1px solid var(--border); position: relative; align-items: center;
+      background: repeating-linear-gradient(to right, transparent, transparent calc(12.5% - 1px), rgba(37,51,74,0.45) calc(12.5% - 1px), rgba(37,51,74,0.45) 12.5%);
+      min-height: 46px;
+    }
+    .tl-bar {
+      height: 28px; border-radius: 6px; padding: 0 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 700; color: #fff; margin: 0 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3); overflow: hidden; white-space: nowrap;
+    }
+
+    /* Figma Wireframe Spec Cards */
+    .wire-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .wire-frame {
+      background: #0c1220; border: 1.5px dashed #3b5278; border-radius: 12px; padding: 14px;
+    }
+    .wire-box {
+      border: 1px solid #2c3e5e; background: #121b2d; border-radius: 7px; padding: 10px; margin-top: 8px; font-size: 11.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PB</div>
+      <div>
+        <h1>PulseBoard — Feedback Intelligence, Drop-Offs &amp; RICE Prototype</h1>
+        <small>PM Portfolio: Notion PRD • Figma Wireframes • Jira Sprints • Linear Cycles • Python/SQL</small>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="inbox">1. AI Cluster &amp; Quote Verifier</button>
+      <button class="tab-btn" data-view="rice">2. Quit-Screen Funnel, RICE &amp; A/B</button>
+      <button class="tab-btn" data-view="timeline">3. 8-Week Timeline (Jira/Linear/Notion)</button>
+      <button class="tab-btn" data-view="figma">4. Figma Wireframe Blueprint</button>
+    </nav>
+  </header>
+
+  <!-- ==================== VIEW 1: AI CLUSTER & QUOTE VERIFIER ==================== -->
+  <section id="view-inbox" class="view active">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Complaint Clusters (500 Reviews Ingested)</span>
+          <span class="badge b-green">Quote Grounding Active (>=95% SLA)</span>
+        </div>
+        <div class="panel-body" id="clusterList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Verbatim Quote Evidence &amp; Ticket Handoff</span>
+          <span id="detailBadge" class="badge b-green">VERIFIED</span>
+        </div>
+        <div class="panel-body" id="clusterDetail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: FUNNEL, RICE & A/B ==================== -->
+  <section id="view-rice" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <span>SQL Product Activation Funnel — Exact Quit-Screen Detection</span>
+        <span class="badge b-red">Biggest Leak: OTP_Screen (48.5% Drop-Off / 330 Users Lost)</span>
+      </div>
+      <div class="panel-body" id="funnelContainer"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Auto-Seeded RICE Prioritization Matrix</span>
+          <span class="badge b-blue">Click Row to Tune Effort &amp; Impact</span>
+        </div>
+        <div class="panel-body" style="padding:0; overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Rank</th><th>Theme / Initiative</th><th>Reach</th><th>Impact</th><th>Conf</th><th>Effort</th><th>RICE</th></tr>
+            </thead>
+            <tbody id="riceBody"></tbody>
+          </table>
+          <div style="padding:14px; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr; gap:12px;" id="riceSliders"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Post-Ship A/B Test Calculator (Two-Proportion Z-Test)</span>
+          <span class="badge b-purple">n >= 200 Guardrail</span>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+            Validate whether shipping a fix for <code>OTP_Screen</code> actually improved activation or was random noise.
+          </p>
+          <div class="input-row">
+            <div class="field"><label>Control Users (n)</label><input type="number" id="abCtrlN" value="680" /></div>
+            <div class="field"><label>Control Conversions</label><input type="number" id="abCtrlC" value="350" /></div>
+          </div>
+          <div class="input-row">
+            <div class="field"><label>Variant Users (n)</label><input type="number" id="abVarN" value="695" /></div>
+            <div class="field"><label>Variant Conversions</label><input type="number" id="abVarC" value="462" /></div>
+          </div>
+          <div id="abResultBox" style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: 8-WEEK TIMELINE (JIRA / LINEAR / NOTION) ==================== -->
+  <section id="view-timeline" class="view">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="font-size:17px;">8-Week MVP Execution Timeline</h2>
+        <span style="font-size:12.5px; color:var(--muted);">Switch tool views to inspect how the same roadmap maps across Jira, Linear, and Notion.</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" data-tool="jira">Jira Scrum View (Epics &amp; Sprints)</button>
+        <button class="btn" data-tool="linear">Linear Cycles View (Priorities)</button>
+        <button class="btn" data-tool="notion">Notion Milestones &amp; Decision Log</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span id="tlHeaderTitle">Jira Scrum Roadmap — 4 Sprints (74 Total Story Points)</span>
+        <span class="badge b-blue" id="tlHeaderBadge">Importable via tools/jira-linear-backlog.csv</span>
+      </div>
+      <div class="panel-body" style="overflow-x:auto;">
+        <div class="timeline-grid" id="timelineGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: FIGMA WIREFRAME BLUEPRINT ==================== -->
+  <section id="view-figma" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <span>Figma Wireframe Architecture &amp; Design Tokens</span>
+        <span class="badge b-purple">4 Core Frames • Responsive 12-Col Grid</span>
+      </div>
+      <div class="panel-body">
+        <div class="wire-grid">
+          <div class="wire-frame">
+            <div style="display:flex; justify-content:space-between;"><strong>Frame 1: Feedback &amp; Verifier Inbox</strong><span class="badge b-blue">1440×900</span></div>
+            <div class="wire-box">Header: Upload CSV CTA + PII Scrubber Status Pill</div>
+            <div class="wire-box" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>Left Col: Ranked Themes + Mention Count + Drop-Off %</div>
+              <div>Right Drawer: Highlighted Quotes + VERIFIED / QUARANTINED Gate + Export CTA</div>
+            </div>
+            <div class="wire-box">States: Empty Upload • Verified Cluster • Quarantined Hallucination (Export Blocked)</div>
+          </div>
+
+          <div class="wire-frame">
+            <div style="display:flex; justify-content:space-between;"><strong>Frame 2: Quit-Screen Funnel &amp; RICE</strong><span class="badge b-blue">1440×900</span></div>
+            <div class="wire-box">Top Band: 6-Step SQL Funnel Bars (Red Highlight on Worst Drop-Off)</div>
+            <div class="wire-box">Bottom Left: Interactive RICE Table (Auto-Seeded Reach)</div>
+            <div class="wire-box">Bottom Right: Live Sliders + Post-Ship A/B Z-Test Modal</div>
+          </div>
+
+          <div class="wire-frame">
+            <div style="display:flex; justify-content:space-between;"><strong>Frame 3: Agile Timeline Board</strong><span class="badge b-blue">1440×900</span></div>
+            <div class="wire-box">Tool Switcher Segmented Control: Jira | Linear | Notion</div>
+            <div class="wire-box">8-Week Horizontal Milestone Swimlanes with Story Points &amp; Owner Chips</div>
+            <div class="wire-box">Export Action: Download CSV for Jira/Linear or Notion Database</div>
+          </div>
+
+          <div class="wire-frame">
+            <div style="display:flex; justify-content:space-between;"><strong>Design Tokens &amp; Accessibility</strong><span class="badge b-green">WCAG AA</span></div>
+            <div class="wire-box">Surface: <code>#0B101B</code> / <code>#111827</code> • Primary: <code>#3B82F6</code></div>
+            <div class="wire-box">Semantic Status: Verified <code>#22C55E</code> • Quarantined <code>#F59E0B</code> • Drop-Off <code>#EF4444</code></div>
+            <div class="wire-box">Typography: Inter (UI) + JetBrains Mono (SQL, Metrics, Ticket Keys)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Navigation Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+      });
+    });
+
+    // Data Model
+    const clusters = [
+      {
+        id: 'C1',
+        title: 'Slow Login & OTP Timeouts',
+        mentions: 72,
+        screen: 'OTP_Screen',
+        dropoff: 48.5,
+        usersLost: 330,
+        verified: true,
+        groundingScore: 98,
+        reach: 430, impact: 3.0, conf: 90, effort: 2.5,
+        quotes: [
+          { id: 'FB-001', src: 'Play Store ★1', text: 'Login takes forever and the OTP SMS never arrives within 60 seconds so I gave up.' },
+          { id: 'FB-002', src: 'Zendesk Ticket', text: 'Tried logging in 4 times today; OTP expired before I could type it in.' },
+          { id: 'FB-004', src: 'In-App Feedback', text: 'Stuck on OTP verification screen for 3 minutes. Please add Google login or faster OTP.' }
+        ],
+        gherkin: 'Given user requests OTP, When SMS latency exceeds 15s, Then show 1-click Google/Email fallback and extend OTP TTL to 5 mins.'
+      },
+      {
+        id: 'C2',
+        title: 'Silent Monorepo Import Timeouts (No Progress Bar)',
+        mentions: 48,
+        screen: 'Repo_Import_Screen',
+        dropoff: 40.0,
+        usersLost: 140,
+        verified: true,
+        groundingScore: 96,
+        reach: 260, impact: 2.5, conf: 85, effort: 3.0,
+        quotes: [
+          { id: 'FB-005', src: 'Zendesk Ticket', text: 'Importing our monorepo hung at 80% with no error message or cancel button.' },
+          { id: 'FB-006', src: 'GitHub Issue', text: 'Large repository import timed out silently on Workspace Setup screen.' },
+          { id: 'FB-007', src: 'In-App Feedback', text: 'Waited 4 minutes on Repo Import screen; had no idea if indexing crashed or was still running.' }
+        ],
+        gherkin: 'Given repo size >500 files, When indexing runs, Then stream file progress %, ETA, and actionable retry/cancel controls.'
+      },
+      {
+        id: 'C3',
+        title: 'Duplicate UPI Charges & Invoice 500 Errors',
+        mentions: 31,
+        screen: 'Billing_Screen',
+        dropoff: 18.0,
+        usersLost: 45,
+        verified: true,
+        groundingScore: 99,
+        reach: 170, impact: 3.0, conf: 90, effort: 2.0,
+        quotes: [
+          { id: 'FB-008', src: 'Play Store ★1', text: 'Payment page charged my UPI twice when I tapped retry after timeout.' },
+          { id: 'FB-009', src: 'Zendesk Ticket', text: 'Invoice PDF download throws a 500 error on the Billing screen.' }
+        ],
+        gherkin: 'Given retry tap on Billing_Screen, When checkout request fires, Then enforce idempotencyKey to guarantee at-most-once charge.'
+      },
+      {
+        id: 'C4',
+        title: '1-Click Export to Jira & Linear Sprints',
+        mentions: 29,
+        screen: 'Export_Screen',
+        dropoff: 14.3,
+        usersLost: 25,
+        verified: true,
+        groundingScore: 95,
+        reach: 195, impact: 2.0, conf: 85, effort: 2.0,
+        quotes: [
+          { id: 'FB-012', src: 'App Store ★4', text: 'Would love 1-click export straight to Linear and Jira instead of copying text manually.' },
+          { id: 'FB-013', src: 'Zendesk Ticket', text: 'Please add CSV export for Jira sprint planning; our PM team needs this every Monday.' }
+        ],
+        gherkin: 'Given prioritized RICE item, When PM clicks Export, Then download Jira CSV / Linear JSON pre-filled with quotes & drop-off %.'
+      },
+      {
+        id: 'C5',
+        title: '[LLM Hallucination Caught] Users Demand Dark Mode Theme',
+        mentions: 0,
+        screen: 'Dashboard_Screen',
+        dropoff: 16.7,
+        usersLost: 35,
+        verified: false,
+        groundingScore: 0,
+        reach: 0, impact: 1.0, conf: 50, effort: 1.5,
+        quotes: [],
+        gherkin: 'Blocked: 0 verbatim quotes support this AI-generated claim.'
+      }
+    ];
+
+    let selectedClusterId = 'C1';
+    let selectedRiceId = 'C1';
+    const calcRice = c => c.verified ? ((c.reach * c.impact * (c.conf / 100)) / c.effort) : 0;
+
+    function renderInbox() {
+      document.getElementById('clusterList').innerHTML = clusters.map(c => `
+        <div class="cluster-card ${c.id === selectedClusterId ? 'selected' : ''} ${!c.verified ? 'quarantined' : ''}" data-cid="${c.id}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">${c.title}</strong>
+            ${c.verified
+              ? `<span class="badge b-green">VERIFIED (${c.groundingScore}%)</span>`
+              : `<span class="badge b-amber">QUARANTINED (0 QUOTES)</span>`}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);">
+            <span class="badge b-blue">${c.mentions} complaints</span>
+            <span class="badge ${c.dropoff >= 35 ? 'b-red' : 'b-purple'}">${c.screen}: ${c.dropoff}% drop-off</span>
+            <span class="badge b-green">RICE: ${calcRice(c).toFixed(1)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-cid]').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedClusterId = el.dataset.cid;
+          renderInbox();
+        });
+      });
+
+      const c = clusters.find(x => x.id === selectedClusterId);
+      const badge = document.getElementById('detailBadge');
+      badge.className = 'badge ' + (c.verified ? 'b-green' : 'b-amber');
+      badge.textContent = c.verified ? `VERIFIED • ${c.groundingScore}% QUOTE GROUNDED` : 'UNVERIFIED HALLUCINATION BLOCKED';
+
+      const quotesHtml = c.verified
+        ? c.quotes.map(q => `
+            <div class="quote-box">
+              <div class="quote-meta"><span>${q.id} • ${q.src}</span><span style="color:#4ade80;">Exact Substring Match ✓</span></div>
+              <div>"${q.text}"</div>
+            </div>
+          `).join('')
+        : `<div class="quote-box" style="border-left-color:var(--amber); color:#fde68a;">
+            <strong>AI Guardrail Triggered:</strong> The deterministic quote verifier found <strong>0 verbatim matches</strong> in the 500-review dataset supporting "Dark Mode Theme". Export to Jira/Linear is disabled until human review.
+          </div>`;
+
+      const ticketPayload = JSON.stringify({
+        tool: 'Linear / Jira Ticket',
+        title: c.title,
+        priority: c.dropoff >= 35 ? 'Urgent' : 'High',
+        rice_score: Number(calcRice(c).toFixed(1)),
+        affected_screen: c.screen,
+        screen_dropoff_pct: c.dropoff,
+        verified_quotes: c.quotes.map(q => `${q.id}: ${q.text}`),
+        acceptance_criteria: c.gherkin
+      }, null, 2);
+
+      document.getElementById('clusterDetail').innerHTML = `
+        <h3 style="font-size:15px; margin-bottom:6px;">${c.title}</h3>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+          Linked Screen: <code>${c.screen}</code> • <strong>${c.usersLost} users dropped off</strong> (${c.dropoff}% step loss)
+        </div>
+        <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Verbatim Grounded Evidence</div>
+        ${quotesHtml}
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnExportTicket" ${!c.verified ? 'disabled' : ''}>1-Click Export to Jira / Linear Payload</button>
+        </div>
+        <div class="export-preview" id="exportBox">${ticketPayload}</div>
+      `;
+
+      const btnExp = document.getElementById('btnExportTicket');
+      if (btnExp) {
+        btnExp.addEventListener('click', () => {
+          document.getElementById('exportBox').classList.toggle('visible');
+        });
+      }
+    }
+
+    // View 2: Funnel + RICE + A/B
+    const funnelSteps = [
+      { step: '1. App_Install', users: 1000, drop: 0.0 },
+      { step: '2. Signup_Screen', users: 680, drop: 32.0 },
+      { step: '3. OTP_Screen', users: 350, drop: 48.5 },
+      { step: '4. Repo_Import_Screen', users: 210, drop: 40.0 },
+      { step: '5. Dashboard_Screen', users: 175, drop: 16.7 },
+      { step: '6. Core_Action_Complete', users: 150, drop: 14.3 }
+    ];
+
+    function renderFunnel() {
+      document.getElementById('funnelContainer').innerHTML = funnelSteps.map(s => {
+        const w = (s.users / 1000) * 100;
+        const color = s.drop >= 45 ? '#ef4444' : s.drop >= 35 ? '#f59e0b' : '#3b82f6';
+        return `
+          <div class="funnel-step">
+            <div style="font-family:var(--mono);">${s.step}</div>
+            <div class="bar-bg"><div class="bar-fg" style="width:${w}%; background:${color};">${s.users} users (${w.toFixed(0)}%)</div></div>
+            <div style="text-align:right;">
+              ${s.drop === 0 ? '<span class="badge b-blue">Entry</span>' : `<span class="badge ${s.drop >= 40 ? 'b-red' : 'b-amber'}">-${s.drop}% quit</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRice() {
+      const valid = clusters.filter(c => c.verified).sort((a, b) => calcRice(b) - calcRice(a));
+      document.getElementById('riceBody').innerHTML = valid.map((c, idx) => `
+        <tr class="${c.id === selectedRiceId ? 'active-row' : ''}" data-rid="${c.id}">
+          <td style="font-family:var(--mono); font-weight:700;">#${idx + 1}</td>
+          <td><strong>${c.title}</strong></td>
+          <td style="font-family:var(--mono);">${c.reach}</td>
+          <td style="font-family:var(--mono);">${c.impact.toFixed(1)}</td>
+          <td style="font-family:var(--mono);">${c.conf}%</td>
+          <td style="font-family:var(--mono);">${c.effort.toFixed(1)} PW</td>
+          <td style="font-family:var(--mono); font-weight:800; color:var(--cyan);">${calcRice(c).toFixed(1)}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('[data-rid]').forEach(r => {
+        r.addEventListener('click', () => {
+          selectedRiceId = r.dataset.rid;
+          renderRice();
+        });
+      });
+
+      const cur = clusters.find(c => c.id === selectedRiceId);
+      document.getElementById('riceSliders').innerHTML = `
+        <div>
+          <div style="font-size:12px; display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span>Impact (${cur.title.slice(0,22)}...)</span><strong style="color:var(--cyan);">${cur.impact.toFixed(1)}</strong>
+          </div>
+          <input type="range" id="rImpact" min="0.5" max="3.0" step="0.5" value="${cur.impact}" style="width:100%;" />
+        </div>
+        <div>
+          <div style="font-size:12px; display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span>Engineering Effort (PW)</span><strong style="color:var(--cyan);">${cur.effort.toFixed(1)} PW</strong>
+          </div>
+          <input type="range" id="rEffort" min="1.0" max="8.0" step="0.5" value="${cur.effort}" style="width:100%;" />
+        </div>
+      `;
+
+      document.getElementById('rImpact').addEventListener('input', e => {
+        cur.impact = parseFloat(e.target.value);
+        renderRice(); renderInbox();
+      });
+      document.getElementById('rEffort').addEventListener('input', e => {
+        cur.effort = parseFloat(e.target.value);
+        renderRice(); renderInbox();
+      });
+    }
+
+    // Standard normal complementary error function approximation for Z-test p-value
+    function erfc(x) {
+      const z = Math.abs(x);
+      const t = 1 / (1 + 0.5 * z);
+      const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 +
+        t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 +
+        t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+      return x >= 0 ? r : 2 - r;
+    }
+
+    function computeAB() {
+      const n1 = Math.max(1, parseInt(document.getElementById('abCtrlN').value) || 1);
+      const c1 = Math.min(n1, Math.max(0, parseInt(document.getElementById('abCtrlC').value) || 0));
+      const n2 = Math.max(1, parseInt(document.getElementById('abVarN').value) || 1);
+      const c2 = Math.min(n2, Math.max(0, parseInt(document.getElementById('abVarC').value) || 0));
+
+      const p1 = c1 / n1, p2 = c2 / n2;
+      const pPool = (c1 + c2) / (n1 + n2);
+      const se = Math.sqrt(pPool * (1 - pPool) * (1 / n1 + 1 / n2));
+      const z = se > 0 ? (p2 - p1) / se : 0;
+      const pVal = erfc(Math.abs(z) / Math.SQRT2);
+      const lift = p1 > 0 ? ((p2 - p1) / p1) * 100 : 0;
+      const underpowered = n1 < 200 || n2 < 200;
+
+      const decision = underpowered
+        ? { text: 'KEEP RUNNING — Underpowered (n < 200 guardrail)', cls: 'b-amber' }
+        : (pVal < 0.05 && p2 > p1)
+          ? { text: 'SHIP VARIANT — Statistically Significant Lift', cls: 'b-green' }
+          : { text: 'DO NOT SHIP — Not Statistically Significant', cls: 'b-red' };
+
+      document.getElementById('abResultBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <span class="badge ${decision.cls}">${decision.text}</span>
+          <span style="font-family:var(--mono); font-size:12px; color:var(--cyan);">p = ${pVal.toFixed(5)} | z = ${z.toFixed(2)}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+          <div><div style="font-size:11px; color:var(--muted);">Control CVR</div><div style="font-size:18px; font-weight:800; font-family:var(--mono);">${(p1*100).toFixed(1)}%</div></div>
+          <div><div style="font-size:11px; color:var(--muted);">Variant CVR</div><div style="font-size:18px; font-weight:800; font-family:var(--mono); color:#4ade80;">${(p2*100).toFixed(1)}%</div></div>
+          <div><div style="font-size:11px; color:var(--muted);">Relative Lift</div><div style="font-size:18px; font-weight:800; font-family:var(--mono); color:var(--cyan);">${lift >= 0 ? '+' : ''}${lift.toFixed(1)}%</div></div>
+        </div>
+      `;
+    }
+
+    ['abCtrlN','abCtrlC','abVarN','abVarC'].forEach(id => {
+      document.getElementById(id).addEventListener('input', computeAB);
+    });
+
+    // View 3: Agile Timeline (Jira / Linear / Notion)
+    const timelineViews = {
+      jira: {
+        title: 'Jira Scrum Roadmap — 4 Sprints (74 Total Story Points)',
+        badge: 'Importable via tools/jira-linear-backlog.csv',
+        rows: [
+          { label: 'Sprint 1 • E1: Ingestion & Data', sub: 'PB-101..104 • 18 SP • Backend/Design', start: 1, span: 2, color: '#3b82f6', text: 'CSV Ingest + PII Scrub + Figma Kit' },
+          { label: 'Sprint 2 • E2: AI Clustering & Verifier', sub: 'PB-201..203 • 21 SP • AI/ML + FE', start: 3, span: 2, color: '#06b6d4', text: 'Clustering + Quote Verifier (>=95%)' },
+          { label: 'Sprint 3 • E3: Funnel & RICE Engine', sub: 'PB-301..303 • 19 SP • Data/SQL + FE', start: 5, span: 2, color: '#8b5cf6', text: 'SQL Drop-Offs + RICE + Z-Test' },
+          { label: 'Sprint 4 • E4: Integrations & Beta', sub: 'PB-401..403 • 16 SP • Full Stack + QA', start: 7, span: 2, color: '#22c55e', text: 'Jira/Linear Export + 20-PM Pilot' }
+        ]
+      },
+      linear: {
+        title: 'Linear Cycles & Milestones — 4 Cycles (Priority-Gated)',
+        badge: 'Linear Cycle Mapping • Urgent/High Issues',
+        rows: [
+          { label: 'Cycle 1: Foundation', sub: 'Milestone M1 • Status: Done', start: 1, span: 2, color: '#2563eb', text: 'M1: Data & Design Ready' },
+          { label: 'Cycle 2: AI Core', sub: 'Milestone M2 • Status: In Progress', start: 3, span: 2, color: '#0891b2', text: 'M2: Verified AI Clustering' },
+          { label: 'Cycle 3: Analytics & RICE', sub: 'Milestone M3 • Status: Planned', start: 5, span: 2, color: '#7c3aed', text: 'M3: Prioritization Engine' },
+          { label: 'Cycle 4: Launch & QA', sub: 'Milestone M4 • Status: Planned', start: 7, span: 2, color: '#16a34a', text: 'M4: Beta Launch Gate' }
+        ]
+      },
+      notion: {
+        title: 'Notion Product Roadmap & Decision Log Database',
+        badge: 'Importable via tools/notion-roadmap-database.csv',
+        rows: [
+          { label: 'W1–2 Decision: Local PII Scrub', sub: 'Exit KPI: 500 rows <3s, 0 PII leaks', start: 1, span: 2, color: '#475569', text: 'PRD & Figma Signed Off' },
+          { label: 'W3–4 Decision: Quote Quarantine', sub: 'Exit KPI: >=95% citation precision', start: 3, span: 2, color: '#0284c7', text: 'Deterministic Quote Guardrail' },
+          { label: 'W5–6 Decision: SQL Drop-Off Join', sub: 'Exit KPI: 100% SQL reconciliation', start: 5, span: 2, color: '#9333ea', text: 'Screen Loss Seeds RICE Reach' },
+          { label: 'W7–8 Decision: CSV/JSON MVP Sync', sub: 'Exit KPI: >=65% Beta Activation', start: 7, span: 2, color: '#15803d', text: 'Closed Beta Readout' }
+        ]
+      }
+    };
+
+    function renderTimeline(mode) {
+      const cfg = timelineViews[mode];
+      document.getElementById('tlHeaderTitle').textContent = cfg.title;
+      document.getElementById('tlHeaderBadge').textContent = cfg.badge;
+
+      let html = `<div class="tl-head">Track / Sprint / Milestone</div>`;
+      for (let w = 1; w <= 8; w++) html += `<div class="tl-head">W${w}</div>`;
+
+      cfg.rows.forEach(r => {
+        html += `
+          <div class="tl-label">
+            <div style="font-weight:700;">${r.label}</div>
+            <div style="font-size:11px; color:var(--muted);">${r.sub}</div>
+          </div>
+          <div class="tl-cells">
+            <div class="tl-bar" style="grid-column: ${r.start} / span ${r.span}; background:${r.color};">
+              <span>${r.text}</span>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('timelineGrid').innerHTML = html;
+    }
+
+    document.querySelectorAll('[data-tool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tool]').forEach(b => b.classList.remove('btn-primary'));
+        btn.classList.add('btn-primary');
+        renderTimeline(btn.dataset.tool);
+      });
+    });
+
+    renderInbox();
+    renderFunnel();
+    renderRice();
+    computeAB();
+    renderTimeline('jira');
+  </script>
+</body>
+</html>
