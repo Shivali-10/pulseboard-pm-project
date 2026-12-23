@@ -1,41 +1,63 @@
 # PulseBoard — AI Customer Feedback Intelligence & RICE Prioritization Platform
 
-> **Product Requirements Document (PRD), Agile Execution Timeline (Jira / Linear / Notion), Figma Wireframe Specs, Python/SQL Analytics Engine, and Interactive Prototype**  
-> Built as an end-to-end Product Management portfolio project demonstrating Product Discovery, AI Output Verification, Feature Prioritization, Cross-Functional Delivery, and Product Analytics.
+> **End-to-End Product Management Portfolio:** Live Notion Executive PRD • Live Notion & Linear 8-Week Gantt Timelines • Interactive Prototype (GitHub Pages) • Jira/Linear/Notion Importable Backlogs • Runnable Python + SQL Analytics Engine
 
 ---
 
-## 60-Second Elevator Pitch
+## Live Portfolio Links (Click to Explore)
 
-Product teams drown in 500+ scattered app store reviews, support tickets, and user feedback logs every month. Reading them manually takes days, while generic LLM summaries hallucinate themes without proof.
+| Artifact / Tool | Live URL |
+| :--- | :--- |
+| **Interactive Prototype & Wireframes (GitHub Pages)** | https://shivali-10.github.io/pulseboard-pm-project/prototype/ |
+| **Executive PRD (Published in Notion)** | https://bead-tithonia-9d2.notion.site/PulseBoard-v1-0-Product-Requirements-Document-PRD-71fdc1627a3f83c6b936815101305f52 |
+| **8-Week Agile Gantt Timeline & Roadmap (Published in Notion)** | https://bead-tithonia-9d2.notion.site/43fdc1627a3f80c3a3cef1ab4bd6b5d7 |
+| **Linear Project, 4 Milestones & 13 Sprint Issues** | https://linear.app/pulseboard-shivali/project/pulseboard-v10-ai-feedback-and-rice-platform-6eb8542dd498/overview |
+| **Markdown PRD + Mermaid Gantt Chart (GitHub)** | [`docs/PRD-PulseBoard.md`](docs/PRD-PulseBoard.md) |
+
+---
+
+## 60-Second Executive Summary
+
+Product teams drown in 500+ scattered app store reviews, support tickets, and user feedback logs every month. Reading them manually takes ~8 hours/week, while generic LLM summaries hallucinate themes without proof.
 
 **PulseBoard** solves this end-to-end in 4 steps:
 1. **Cluster:** Groups raw user complaints into actionable themes (e.g., *"72 users reported slow login / OTP timeouts"*).
-2. **Verify (AI Reliability):** Automatically grounds every AI theme summary against **exact verbatim user quotes** with a deterministic citation match score—flagging unverified AI claims before PMs act on them.
-3. **Correlate with Drop-Offs:** Joins each complaint theme with product funnel telemetry (SQL) to show **which exact screen users quit on** and the revenue/activation impact.
-4. **Prioritize & Ship:** Auto-populates a **RICE Prioritization Calculator** and exports top initiatives directly into **Jira / Linear** sprints and **Notion** roadmaps.
+2. **Verify (AI Reliability):** Grounds every AI theme summary against **exact verbatim user quotes** via a deterministic citation verifier—quarantining 0-evidence LLM hallucinations before PMs act on them.
+3. **Correlate with Drop-Offs (SQL):** Joins complaint themes with funnel event logs using SQL `LAG()` window functions to show **which exact screen users quit on** (highlighting `OTP_Screen` at **48.5% drop-off**).
+4. **Prioritize & Ship:** Auto-populates a **RICE Prioritization Calculator**, exports evidence-backed tickets to **Jira / Linear / Notion**, and validates post-ship lift with a **Two-Proportion Z-Test A/B Calculator** (`n >= 200` guardrail).
 
 ---
 
-## JD Tool & Skill Coverage Map
+## Live Tool Visualizations (Notion & Linear Gantt Timelines)
 
-| Tool / Practical Skill | How It Is Built Into This Project | File Location |
+### Linear — 8-Week Project Timeline & Milestones (`M1–M4`)
+![Linear 8-Week Roadmap Timeline](assets/linear-roadmap-timeline.png)
+
+### Notion — 8-Week Agile Gantt Timeline Database (`Jan–Feb 2027`)
+![Notion 8-Week Gantt Timeline](assets/notion-gantt-timeline.png)
+
+---
+
+## JD Tool & Practical Skill Coverage
+
+| Practical Skill / Tool | Artifact in This Repository | File / Link |
 | :--- | :--- | :--- |
-| **Product Requirement Document (PRD)** | Complete Notion-ready PRD with problem, personas, competitor teardown, user stories, Gherkin AC, AI guardrails & A/B test plan | [`docs/PRD-PulseBoard.md`](docs/PRD-PulseBoard.md) |
-| **Jira (Scrum Sprints & Epics)** | 18-ticket Scrum backlog across 4 two-week sprints with Epics, Story Points & Acceptance Criteria (importable CSV) | [`tools/jira-linear-backlog.csv`](tools/jira-linear-backlog.csv) |
-| **Linear (Cycles & Milestones)** | Mapped to Linear Cycles (C1–C4), Priority levels (`Urgent/High/Medium`), and Milestone gates | [`tools/jira-linear-backlog.csv`](tools/jira-linear-backlog.csv) |
-| **Notion (Wiki & Roadmap DB)** | Importable Notion Roadmap & Milestone Database CSV + PRD wiki structure | [`tools/notion-roadmap-database.csv`](tools/notion-roadmap-database.csv) |
-| **Figma (Wireframes & UI Flows)** | Frame-by-frame wireframe specs, layout grids, interactive clickable prototype & design tokens | [`prototype/pulseboard-wireframes.html`](prototype/pulseboard-wireframes.html) |
-| **Python / SQL / Analytics** | Working Python + SQLite analytics engine computing funnel drop-offs, quote-verified clusters, and RICE rankings | [`analytics/pulseboard_engine.py`](analytics/pulseboard_engine.py) |
+| **Product Requirement Document (PRD)** | Executive PRD: Personas, JTBD, Competitor Teardown, Mermaid User Journeys & Gantt, INVEST User Stories + Gherkin AC, AI Guardrails, RACI, Risk Register & A/B Plan | [`docs/PRD-PulseBoard.md`](docs/PRD-PulseBoard.md) / [Notion](https://bead-tithonia-9d2.notion.site/PulseBoard-v1-0-Product-Requirements-Document-PRD-71fdc1627a3f83c6b936815101305f52) |
+| **Notion (Wiki & Gantt Database)** | Live published PRD + 13-task 8-week Timeline (Gantt) database (`Start Date` / `End Date`) | [`tools/notion-roadmap-database.csv`](tools/notion-roadmap-database.csv) / [Notion Gantt](https://bead-tithonia-9d2.notion.site/43fdc1627a3f80c3a3cef1ab4bd6b5d7) |
+| **Linear (Milestones, Issues & Timeline)** | Live `PulseBoard` workspace with 4 Milestones (`M1–M4`), 13 prioritized issues (`PUL-2`–`PUL-14`), and Timeline view | [Linear Project](https://linear.app/pulseboard-shivali/project/pulseboard-v10-ai-feedback-and-rice-platform-6eb8542dd498/overview) |
+| **Jira (Scrum Epics & Sprints)** | 13-ticket Scrum backlog across 4 two-week sprints (74 Story Points) with ISO dates ready for Jira Timeline (Gantt) import | [`tools/jira-linear-backlog.csv`](tools/jira-linear-backlog.csv) |
+| **Figma / Interactive Prototyping** | 4-frame wireframe architecture, design tokens & live 4-tab clickable web prototype | [`prototype/index.html`](prototype/index.html) / [Live Demo](https://shivali-10.github.io/pulseboard-pm-project/prototype/) |
+| **Python / SQL / Product Analytics** | Runnable Python + SQLite engine computing SQL `LAG()` drop-offs, deterministic quote-grounding verification, RICE ranking & A/B Z-test | [`analytics/pulseboard_engine.py`](analytics/pulseboard_engine.py) |
 
 ---
 
-## Quick Start
+## Run the Python + SQL Analytics Engine Locally
 
-1. **Read the Full PRD & 8-Week Timeline:** Open [`docs/PRD-PulseBoard.md`](docs/PRD-PulseBoard.md).
-2. **Explore the Interactive Prototype & Timeline UI:** Open [`prototype/index.html` / `prototype/pulseboard-wireframes.html`](prototype/pulseboard-wireframes.html) in any browser.
-3. **Run the Python + SQL Analytics Engine:**
-   ```bash
-   python analytics/pulseboard_engine.py
-   ```
-4. **Import the Timeline into Jira, Linear, or Notion:** Upload [`tools/jira-linear-backlog.csv`](tools/jira-linear-backlog.csv) or [`tools/notion-roadmap-database.csv`](tools/notion-roadmap-database.csv) directly via their built-in CSV importers.
+```bash
+python analytics/pulseboard_engine.py
+```
+
+Outputs:
+1. **SQL Funnel Drop-Off Analysis** across 6 onboarding steps (`OTP_Screen` flagged at 48.5% drop-off / 330 users lost).
+2. **Quote-Verified Clusters & RICE Ranking** (automatically quarantines a simulated 0-quote LLM hallucination).
+3. **Two-Proportion Z-Test A/B Validation** confirming statistically significant activation lift (`+29.15%`, `z = 5.657`, `p < 0.0001`).
