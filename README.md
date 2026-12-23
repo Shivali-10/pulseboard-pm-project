@@ -9,6 +9,7 @@
 | Artifact / Tool | Live URL |
 | :--- | :--- |
 | **Interactive Prototype & Wireframes (GitHub Pages)** | https://shivali-10.github.io/pulseboard-pm-project/prototype/ |
+| **Figma Wireframes & Design System (Public View)** | https://www.figma.com/design/ab403LspmrwlBpxl62dqrw/PulseBoard-v1.0-%E2%80%94-Wireframes---User-Flow?node-id=0-1&p=f&t=rSnznJZ1UeLupRxO-0 |
 | **Executive PRD (Published in Notion)** | https://bead-tithonia-9d2.notion.site/PulseBoard-v1-0-Product-Requirements-Document-PRD-71fdc1627a3f83c6b936815101305f52 |
 | **8-Week Agile Gantt Timeline & Roadmap (Published in Notion)** | https://bead-tithonia-9d2.notion.site/43fdc1627a3f80c3a3cef1ab4bd6b5d7 |
 | **Linear Project, 4 Milestones & 13 Sprint Issues** | https://linear.app/pulseboard-shivali/project/pulseboard-v10-ai-feedback-and-rice-platform-6eb8542dd498/overview |
@@ -29,7 +30,10 @@ Product teams drown in 500+ scattered app store reviews, support tickets, and us
 
 ---
 
-## Live Tool Visualizations (Jira, Linear & Notion Gantt Timelines)
+## Live Tool Visualizations (Figma, Jira, Linear & Notion)
+
+### Figma — 4-Screen Wireframes, User Flow & Design Tokens
+![Figma 4-Screen Wireframes](assets/figma-wireframes.png)
 
 ### Jira — 8-Week Scrum Epic Timeline (`PB-1` to `PB-4`, 17 Issues)
 ![Jira 8-Week Scrum Gantt Timeline](assets/jira-gantt-timeline.png)

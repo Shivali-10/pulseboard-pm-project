@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1140" viewBox="0 0 2240 1140">
+  <!-- Background Artboard -->
+  <rect x="0" y="0" width="2240" height="1140" fill="#0B101B" />
+
+  <!-- Top Portfolio Header -->
+  <rect x="40" y="32" width="2160" height="84" rx="14" fill="#111827" stroke="#25334A" stroke-width="2" />
+  <rect x="64" y="52" width="44" height="44" rx="10" fill="#3B82F6" />
+  <text x="86" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">PB</text>
+  <text x="126" y="72" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">PulseBoard v1.0 — Product Wireframes, User Flow &amp; Design System</text>
+  <text x="126" y="96" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="14">4 Core Screens • Citation-Grounded AI Feedback Intelligence, SQL Drop-Offs, RICE Prioritization &amp; 8-Week Gantt</text>
+  <rect x="1880" y="54" width="136" height="36" rx="18" fill="#1E293B" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="1948" y="77" text-anchor="middle" fill="#60A5FA" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Figma Wireframe Kit</text>
+  <rect x="2030" y="54" width="146" height="36" rx="18" fill="#052E16" stroke="#22C55E" stroke-width="1.5" />
+  <text x="2103" y="77" text-anchor="middle" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Status: Signed Off</text>
+
+  <!-- ==================== FRAME 1: FEEDBACK INBOX & QUOTE VERIFIER ==================== -->
+  <g id="Frame-1-Feedback-Inbox">
+    <text x="40" y="156" fill="#60A5FA" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">01 / FEEDBACK CLUSTER INBOX &amp; AI QUOTE VERIFIER (1440×900)</text>
+    <rect x="40" y="170" width="1040" height="400" rx="14" fill="#111827" stroke="#3B82F6" stroke-width="2" />
+    <!-- Top Bar inside Frame 1 -->
+    <rect x="40" y="170" width="1040" height="48" rx="14" fill="#161F32" />
+    <text x="64" y="199" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">PulseBoard Inbox — 500 Reviews Clustered</text>
+    <rect x="760" y="182" width="145" height="24" rx="12" fill="#052E16" stroke="#22C55E" />
+    <text x="832" y="198" text-anchor="middle" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">PII Scrubbed: 0 Leaks</text>
+    <rect x="920" y="182" width="140" height="24" rx="12" fill="#1D4ED8" />
+    <text x="990" y="198" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">+ Upload CSV</text>
+
+    <!-- Left Column: Cluster List -->
+    <rect x="64" y="236" width="460" height="92" rx="10" fill="#1B2A4A" stroke="#3B82F6" stroke-width="2" />
+    <text x="82" y="264" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">#1 Slow Login &amp; OTP Timeouts</text>
+    <rect x="382" y="248" width="126" height="22" rx="11" fill="#052E16" stroke="#22C55E" />
+    <text x="445" y="263" text-anchor="middle" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">VERIFIED (98%)</text>
+    <text x="82" y="290" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">72 complaints • OTP_Screen (48.5% quit) • RICE 464.4</text>
+    <rect x="82" y="302" width="108" height="16" rx="8" fill="#450A0A" />
+    <text x="136" y="314" text-anchor="middle" fill="#F87171" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">330 Users Lost</text>
+
+    <rect x="64" y="342" width="460" height="84" rx="10" fill="#161F32" stroke="#25334A" stroke-width="1.5" />
+    <text x="82" y="370" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">#2 Silent Monorepo Import Timeouts</text>
+    <rect x="382" y="354" width="126" height="22" rx="11" fill="#052E16" stroke="#22C55E" />
+    <text x="445" y="369" text-anchor="middle" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">VERIFIED (96%)</text>
+    <text x="82" y="396" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">48 complaints • Repo_Import_Screen (40.0% quit) • RICE 152.3</text>
+
+    <rect x="64" y="440" width="460" height="106" rx="10" fill="#231B12" stroke="#F59E0B" stroke-width="1.5" />
+    <text x="82" y="468" fill="#FDE68A" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">[Hallucination Guardrail] Dark Mode Theme</text>
+    <rect x="366" y="452" width="142" height="22" rx="11" fill="#422006" stroke="#F59E0B" />
+    <text x="437" y="467" text-anchor="middle" fill="#FBBF24" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">QUARANTINED (0%)</text>
+    <text x="82" y="494" fill="#FCD34D" font-family="Inter, Arial, sans-serif" font-size="12">0 verbatim quotes matched across 500 reviews.</text>
+    <text x="82" y="516" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11.5">Export to Jira / Linear blocked until manual PM verification.</text>
+
+    <!-- Right Column: Verbatim Quote Drawer -->
+    <rect x="548" y="236" width="508" height="310" rx="10" fill="#0E1525" stroke="#25334A" stroke-width="1.5" />
+    <text x="568" y="264" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Verbatim Grounded Evidence (Slow Login &amp; OTP)</text>
+
+    <rect x="568" y="280" width="468" height="62" rx="8" fill="#161F32" stroke="#06B6D4" stroke-width="1.2" />
+    <text x="582" y="300" fill="#67E8F9" font-family="monospace" font-size="11">FB-001 • Play Store ★1 • Exact Substring Match ✓</text>
+    <text x="582" y="324" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="12">"Login takes forever and OTP SMS never arrives within 60s."</text>
+
+    <rect x="568" y="354" width="468" height="62" rx="8" fill="#161F32" stroke="#06B6D4" stroke-width="1.2" />
+    <text x="582" y="374" fill="#67E8F9" font-family="monospace" font-size="11">FB-002 • Zendesk Ticket • Exact Substring Match ✓</text>
+    <text x="582" y="398" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="12">"Tried logging in 4 times; OTP expired before I could type it."</text>
+
+    <rect x="568" y="428" width="468" height="44" rx="8" fill="#161F32" stroke="#25334A" />
+    <text x="582" y="454" fill="#94A3B8" font-family="monospace" font-size="11">Gherkin AC: Given OTP latency &gt;15s, show Google/Email fallback</text>
+
+    <rect x="568" y="488" width="230" height="40" rx="8" fill="#2563EB" />
+    <text x="683" y="513" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700">1-Click Export to Jira / Linear</text>
+    <rect x="812" y="488" width="224" height="40" rx="8" fill="#1E293B" stroke="#3B82F6" />
+    <text x="924" y="513" text-anchor="middle" fill="#93C5FD" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700">Send to RICE Ranker →</text>
+  </g>
+
+  <!-- Connector Arrow 1 -> 2 -->
+  <line x1="1084" y1="370" x2="1152" y2="370" stroke="#3B82F6" stroke-width="3" />
+  <polygon points="1156,370 1144,362 1144,378" fill="#3B82F6" />
+
+  <!-- ==================== FRAME 2: SQL FUNNEL & RICE RANKER ==================== -->
+  <g id="Frame-2-Funnel-RICE">
+    <text x="1160" y="156" fill="#C084FC" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">02 / SQL QUIT-SCREEN FUNNEL &amp; AUTO-SEEDED RICE RANKER (1440×900)</text>
+    <rect x="1160" y="170" width="1040" height="400" rx="14" fill="#111827" stroke="#8B5CF6" stroke-width="2" />
+    <rect x="1160" y="170" width="1040" height="48" rx="14" fill="#161F32" />
+    <text x="1184" y="199" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Activation Funnel (SQL LAG Window) + RICE Prioritization</text>
+    <rect x="1886" y="182" width="290" height="24" rx="12" fill="#450A0A" stroke="#EF4444" />
+    <text x="2031" y="198" text-anchor="middle" fill="#F87171" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Top Leak: OTP_Screen (-48.5% / 330 lost)</text>
+
+    <!-- Funnel Bars -->
+    <text x="1184" y="252" fill="#94A3B8" font-family="monospace" font-size="12">1. App_Install</text>
+    <rect x="1350" y="236" width="560" height="22" rx="6" fill="#3B82F6" />
+    <text x="1364" y="252" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">1,000 users (100%)</text>
+
+    <text x="1184" y="286" fill="#94A3B8" font-family="monospace" font-size="12">2. Signup_Screen</text>
+    <rect x="1350" y="270" width="380" height="22" rx="6" fill="#3B82F6" />
+    <text x="1364" y="286" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">680 users (-32.0%)</text>
+
+    <text x="1184" y="320" fill="#FCA5A5" font-family="monospace" font-size="12" font-weight="700">3. OTP_Screen</text>
+    <rect x="1350" y="304" width="196" height="22" rx="6" fill="#EF4444" />
+    <text x="1364" y="320" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">350 users (-48.5% QUIT)</text>
+    <rect x="1560" y="304" width="220" height="22" rx="6" fill="#450A0A" stroke="#EF4444" />
+    <text x="1670" y="319" text-anchor="middle" fill="#FCA5A5" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Linked to #1 Complaint Cluster</text>
+
+    <text x="1184" y="354" fill="#FDE68A" font-family="monospace" font-size="12">4. Repo_Import</text>
+    <rect x="1350" y="338" width="118" height="22" rx="6" fill="#F59E0B" />
+    <text x="1364" y="354" fill="#0B101B" font-family="monospace" font-size="11" font-weight="700">210 (-40.0%)</text>
+
+    <!-- RICE Table -->
+    <rect x="1184" y="382" width="992" height="164" rx="10" fill="#0E1525" stroke="#25334A" />
+    <rect x="1184" y="382" width="992" height="34" rx="10" fill="#161F32" />
+    <text x="1204" y="404" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700">RANK   INITIATIVE                                        REACH    IMPACT   CONF    EFFORT    RICE SCORE</text>
+
+    <rect x="1194" y="422" width="972" height="34" rx="6" fill="#1B2A4A" />
+    <text x="1204" y="444" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">#1     Slow Login &amp; OTP Timeouts (Fallback Auth)         430      3.0      90%     2.5 PW    464.4</text>
+
+    <text x="1204" y="484" fill="#CBD5E1" font-family="monospace" font-size="12">#2     Silent Monorepo Import Timeouts (Progress UI)     260      2.5      85%     3.0 PW    184.2</text>
+    <text x="1204" y="520" fill="#CBD5E1" font-family="monospace" font-size="12">#3     Duplicate UPI Charges &amp; Idempotency Guard         170      3.0      90%     2.0 PW    229.5</text>
+  </g>
+
+  <!-- ==================== FRAME 3: 8-WEEK AGILE GANTT TIMELINE ==================== -->
+  <g id="Frame-3-Agile-Timeline">
+    <text x="40" y="618" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">03 / 8-WEEK AGILE GANTT TIMELINE — JIRA, LINEAR &amp; NOTION SYNC (1440×900)</text>
+    <rect x="40" y="632" width="1280" height="360" rx="14" fill="#111827" stroke="#22C55E" stroke-width="2" />
+    <rect x="40" y="632" width="1280" height="48" rx="14" fill="#161F32" />
+    <text x="64" y="661" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Execution Roadmap (Jan 4 – Feb 26, 2027 • 74 Story Points)</text>
+    <rect x="880" y="644" width="124" height="24" rx="12" fill="#1D4ED8" />
+    <text x="942" y="660" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Jira Scrum</text>
+    <rect x="1016" y="644" width="130" height="24" rx="12" fill="#1E293B" stroke="#475569" />
+    <text x="1081" y="660" text-anchor="middle" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Linear Cycles</text>
+    <rect x="1158" y="644" width="142" height="24" rx="12" fill="#1E293B" stroke="#475569" />
+    <text x="1229" y="660" text-anchor="middle" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Notion Gantt DB</text>
+
+    <!-- Week Headers -->
+    <text x="410" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W1</text>
+    <text x="520" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W2</text>
+    <text x="630" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W3</text>
+    <text x="740" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W4</text>
+    <text x="850" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W5</text>
+    <text x="960" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W6</text>
+    <text x="1070" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W7</text>
+    <text x="1180" y="710" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="700">W8</text>
+    <line x1="64" y1="720" x2="1296" y2="720" stroke="#25334A" stroke-width="1" />
+
+    <!-- Sprint 1 Bar -->
+    <text x="64" y="758" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">E1 / Sprint 1: Ingestion &amp; Figma</text>
+    <text x="64" y="776" fill="#64748B" font-family="monospace" font-size="11">PB-101..104 • 18 SP • Done</text>
+    <rect x="380" y="738" width="220" height="36" rx="8" fill="#3B82F6" />
+    <text x="490" y="761" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">M1: Data &amp; Design Ready</text>
+
+    <!-- Sprint 2 Bar -->
+    <text x="64" y="818" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">E2 / Sprint 2: AI Quote Verifier</text>
+    <text x="64" y="836" fill="#64748B" font-family="monospace" font-size="11">PB-201..203 • 21 SP • In Progress</text>
+    <rect x="604" y="798" width="220" height="36" rx="8" fill="#06B6D4" />
+    <text x="714" y="821" text-anchor="middle" fill="#0B101B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">M2: Precision &gt;=95%</text>
+
+    <!-- Sprint 3 Bar -->
+    <text x="64" y="878" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">E3 / Sprint 3: SQL Funnel &amp; RICE</text>
+    <text x="64" y="896" fill="#64748B" font-family="monospace" font-size="11">PB-301..303 • 19 SP • Planned</text>
+    <rect x="828" y="858" width="220" height="36" rx="8" fill="#8B5CF6" />
+    <text x="938" y="881" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">M3: Analytics Ready</text>
+
+    <!-- Sprint 4 Bar -->
+    <text x="64" y="938" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">E4 / Sprint 4: Export &amp; Beta Launch</text>
+    <text x="64" y="956" fill="#64748B" font-family="monospace" font-size="11">PB-401..403 • 16 SP • Planned</text>
+    <rect x="1052" y="918" width="220" height="36" rx="8" fill="#22C55E" />
+    <text x="1162" y="941" text-anchor="middle" fill="#052E16" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">M4: 20-PM Beta Go-Live</text>
+  </g>
+
+  <!-- ==================== FRAME 4: A/B Z-TEST VALIDATOR ==================== -->
+  <g id="Frame-4-AB-Validator">
+    <text x="1360" y="618" fill="#FBBF24" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">04 / POST-SHIP A/B Z-TEST VALIDATOR &amp; GUARDRAILS</text>
+    <rect x="1360" y="632" width="840" height="360" rx="14" fill="#111827" stroke="#F59E0B" stroke-width="2" />
+    <rect x="1360" y="632" width="840" height="48" rx="14" fill="#161F32" />
+    <text x="1384" y="661" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Experiment Readout: OTP Fallback Auth Redesign</text>
+    <rect x="1974" y="644" width="204" height="24" rx="12" fill="#3B0764" stroke="#C084FC" />
+    <text x="2076" y="660" text-anchor="middle" fill="#E9D5FF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Guardrail: n &gt;= 200 Active</text>
+
+    <!-- Inputs -->
+    <rect x="1384" y="704" width="380" height="72" rx="10" fill="#161F32" stroke="#25334A" />
+    <text x="1402" y="728" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">Control Group (Old OTP Flow)</text>
+    <text x="1402" y="758" fill="#F1F5F9" font-family="monospace" font-size="18" font-weight="700">n = 680  |  350 conv (51.5%)</text>
+
+    <rect x="1792" y="704" width="384" height="72" rx="10" fill="#161F32" stroke="#22C55E" />
+    <text x="1810" y="728" fill="#86EFAC" font-family="Inter, Arial, sans-serif" font-size="12">Variant Group (1-Click Fallback + 5m TTL)</text>
+    <text x="1810" y="758" fill="#4ADE80" font-family="monospace" font-size="18" font-weight="700">n = 695  |  462 conv (66.5%)</text>
+
+    <!-- Result Banner -->
+    <rect x="1384" y="798" width="792" height="166" rx="12" fill="#071A12" stroke="#22C55E" stroke-width="2" />
+    <rect x="1408" y="820" width="340" height="30" rx="15" fill="#14532D" />
+    <text x="1578" y="840" text-anchor="middle" fill="#4ADE80" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">SHIP VARIANT — STATISTICALLY SIGNIFICANT</text>
+    <text x="1950" y="840" fill="#67E8F9" font-family="monospace" font-size="14" font-weight="700">z = 5.66  |  p &lt; 0.0001</text>
+
+    <text x="1408" y="896" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">RELATIVE ACTIVATION LIFT</text>
+    <text x="1408" y="936" fill="#4ADE80" font-family="monospace" font-size="34" font-weight="800">+29.15%</text>
+
+    <text x="1690" y="896" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">AI CITATION GUARDRAIL</text>
+    <text x="1690" y="936" fill="#60A5FA" font-family="monospace" font-size="34" font-weight="800">98.0%</text>
+
+    <text x="1950" y="896" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">WEEKLY TRIAGE SAVED</text>
+    <text x="1950" y="936" fill="#C084FC" font-family="monospace" font-size="34" font-weight="800">-75%</text>
+  </g>
+
+  <!-- ==================== DESIGN SYSTEM & TOKEN FOOTER ==================== -->
+  <rect x="40" y="1024" width="2160" height="84" rx="12" fill="#111827" stroke="#25334A" stroke-width="1.5" />
+  <text x="68" y="1056" fill="#F1F5F9" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Design Tokens &amp; Accessibility (WCAG AA)</text>
+  <text x="68" y="1082" fill="#94A3B8" font-family="monospace" font-size="12">Typography: Inter (UI Headings/Body) + JetBrains Mono (SQL, Metrics, Issue Keys) • Grid: 12-Col Responsive Desktop</text>
+
+  <rect x="1160" y="1044" width="32" height="32" rx="6" fill="#0B101B" stroke="#475569" />
+  <text x="1202" y="1065" fill="#CBD5E1" font-family="monospace" font-size="12">#0B101B Surface</text>
+
+  <rect x="1350" y="1044" width="32" height="32" rx="6" fill="#3B82F6" />
+  <text x="1392" y="1065" fill="#CBD5E1" font-family="monospace" font-size="12">#3B82F6 Primary</text>
+
+  <rect x="1540" y="1044" width="32" height="32" rx="6" fill="#22C55E" />
+  <text x="1582" y="1065" fill="#CBD5E1" font-family="monospace" font-size="12">#22C55E Verified</text>
+
+  <rect x="1730" y="1044" width="32" height="32" rx="6" fill="#F59E0B" />
+  <text x="1772" y="1065" fill="#CBD5E1" font-family="monospace" font-size="12">#F59E0B Quarantine</text>
+
+  <rect x="1950" y="1044" width="32" height="32" rx="6" fill="#EF4444" />
+  <text x="1992" y="1065" fill="#CBD5E1" font-family="monospace" font-size="12">#EF4444 Drop-Off</text>
+</svg>
