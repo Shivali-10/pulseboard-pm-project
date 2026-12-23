@@ -147,7 +147,41 @@ flowchart LR
 
 ---
 
-## 8. Agile Execution Timeline (8-Week MVP Plan — Jira, Linear & Notion)
+## 8. Agile Execution Timeline & Gantt Chart (8-Week MVP Plan — Jira, Linear & Notion)
+
+### Visual Gantt Chart (Mermaid — Renders Natively in GitHub & Notion)
+
+```mermaid
+gantt
+    title PulseBoard v1.0 — 8-Week Agile Execution Gantt Chart (Jan–Feb 2027)
+    dateFormat  YYYY-MM-DD
+    axisFormat  %b %d
+
+    section Sprint 1 / Linear Cycle 1 (Foundation)
+    PB-101 CSV & Webhook Ingestion API          :done, pb101, 2027-01-04, 5d
+    PB-102 Local PII Scrubber (Email/Phone)     :done, pb102, 2027-01-06, 7d
+    PB-103 SQLite/Postgres Funnel Schema        :done, pb103, 2027-01-05, 9d
+    PB-104 Figma 4-Frame Wireframes & Tokens    :done, pb104, 2027-01-04, 12d
+    M1 Gate - Data & Design Sign-Off            :milestone, m1, 2027-01-15, 0d
+
+    section Sprint 2 / Linear Cycle 2 (AI Core)
+    PB-201 Semantic Complaint Clustering        :active, pb201, 2027-01-18, 10d
+    PB-202 Deterministic Quote Verifier (>=95%) :active, pb202, 2027-01-20, 10d
+    PB-203 Cluster Inbox & Quarantine UI        :active, pb203, 2027-01-25, 5d
+    M2 Gate - AI Eval Precision >=95%           :milestone, m2, 2027-01-29, 0d
+
+    section Sprint 3 / Linear Cycle 3 (Funnel & RICE)
+    PB-301 SQL Screen Drop-Off Funnel Engine    :pb301, 2027-02-01, 5d
+    PB-302 Live RICE Matrix & Sliders           :pb302, 2027-02-03, 10d
+    PB-303 A/B Z-Test Calculator (n>=200)       :pb303, 2027-02-08, 5d
+    M3 Gate - End-to-End Analytics Ready        :milestone, m3, 2027-02-12, 0d
+
+    section Sprint 4 / Linear Cycle 4 (Launch & QA)
+    PB-401 Jira / Linear / Notion Export        :pb401, 2027-02-15, 5d
+    PB-402 Telemetry & 25-Case QA Eval Suite    :pb402, 2027-02-17, 8d
+    PB-403 20-PM Closed Beta & Readout          :pb403, 2027-02-22, 5d
+    M4 Gate - Beta Launch Go-Live               :milestone, m4, 2027-02-26, 0d
+```
 
 ### Release Pipeline Overview
 
@@ -217,3 +251,35 @@ SELECT
 FROM step_counts
 ORDER BY step_order;
 ```
+
+
+---
+
+## 10. Executive Governance: RACI Matrix, Risk Register & Security Architecture
+
+### Stakeholder RACI Matrix
+
+| Workstream | Product Manager | Tech Lead / Backend | AI / ML Eng | Product Designer (Figma) | QA Lead |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **PRD, Prioritization & Roadmap** | **A / R** | C | C | C | I |
+| **Figma Wireframes & UX Flows** | **A** | C | I | **R** | I |
+| **Ingestion API, PII Scrub & SQL Funnel** | C | **A / R** | I | I | C |
+| **AI Clustering & Quote Grounding Verifier** | **A** | C | **R** | I | C |
+| **Jira / Linear / Notion Export & QA Sign-Off** | **A** | **R** | C | I | **R** |
+
+*(R = Responsible, A = Accountable, C = Consulted, I = Informed)*
+
+### Risk & Mitigation Register
+
+| Risk ID | Risk Description | Likelihood | Impact | Mitigation & Contingency Plan |
+| :--- | :--- | :---: | :---: | :--- |
+| **R-01** | **LLM Hallucinates Complaint Themes** | High | Critical | Enforce deterministic substring/entailment verifier (`PB-202`); quarantine 0-quote claims; audit 50 random citations/week (SLA >=95%). |
+| **R-02** | **PII Leakage in Uploaded Support Tickets** | Medium | Critical | Run regex + NER scrubbing locally before any text reaches embedding/LLM APIs (`PB-102`); block raw email/phone storage via unit tests. |
+| **R-03** | **Funnel Log Schema Mismatch Across Teams** | Medium | High | Provide guided column mapper on CSV import + graceful degradation (RICE calculator stays usable even if funnel logs are absent). |
+| **R-04** | **Clustering Latency Spikes (>8s P95) on 1,000+ Reviews** | Medium | Medium | Show instant deterministic screen-tag counts in <1s while streaming semantic sub-clusters asynchronously in batches. |
+| **R-05** | **Scope Creep into Live 2-Way Jira/Linear OAuth Sync** | High | Medium | Explicitly gate v1.0 to zero-auth CSV/JSON/Markdown export (`PB-401`); defer OAuth sync to v1.1 after Beta W4 retention >=45%. |
+
+### Data Privacy & Security Invariants
+* **Zero PII Retention:** Customer emails, phone numbers, and auth tokens are masked (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`) prior to indexing or AI clustering.
+* **Tenant Isolation:** Workspace feedback tables and funnel event logs are strictly partitioned by `workspace_id`.
+* **Auditable AI Lineage:** Every cluster insight stores immutable `feedback_id` pointers so stakeholders can audit every claim back to the original raw user review in 1 click.

@@ -1,5 +1,14 @@
-Milestone_Name,Timeline_Window,Jira_Sprint,Linear_Cycle,Owner,Status,Figma_Link_Status,Key_Decision_Or_Risk,Exit_KPI
-M1: Data & Design Foundation,Weeks 1–2,Sprint 1,Cycle 1: Foundation,PM + Design + Backend,Complete,Signed Off (4 Frames),Enforced local PII scrubbing before AI clustering to ensure privacy compliance,500-row ingest <3s & 0 PII leaks
-M2: Verified AI Clustering Engine,Weeks 3–4,Sprint 2,Cycle 2: AI Core,AI/ML Eng + Frontend,In Progress,In Dev Handoff,Added deterministic substring/entailment check so ungrounded LLM claims are quarantined,Quote-verification precision >=95%
-M3: Funnel Drop-Off & RICE Ranker,Weeks 5–6,Sprint 3,Cycle 3: Analytics & RICE,Data/SQL + Frontend,Planned,Ready for Dev,Joined complaint screen_tag to SQL funnel logs so RICE Reach reflects true activation loss,100% SQL reconciliation & <50ms re-rank
-M4: Integrations & Beta Launch,Weeks 7–8,Sprint 4,Cycle 4: Launch & QA,Full Stack + QA + PM,Planned,QA Checklist Ready,Scoped v1 integrations to CSV/JSON + Markdown export to ship in 8 weeks (OAuth sync in v1.1),>=65% beta activation & >=4 tickets/PM/mo
+Task Name,Milestone,Jira Sprint,Linear Cycle,Owner,Priority,Status,Start Date,End Date,Story Points,Exit KPI / Decision Log
+CSV & Webhook Feedback Ingestion API,M1: Data & Design Ready,Sprint 1,Cycle 1: Foundation,Backend Eng,P0,Done,2027-01-04,2027-01-08,5,500-row CSV ingests in <3s with line-level schema validation
+PII Scrubber (Emails & Phone Redaction),M1: Data & Design Ready,Sprint 1,Cycle 1: Foundation,Backend Eng,P0,Done,2027-01-06,2027-01-12,3,Decision: Scrub PII locally before LLM clustering; 0 PII leaks
+SQL Funnel & Feedback Schema Design,M1: Data & Design Ready,Sprint 1,Cycle 1: Foundation,Data/SQL Eng,P0,Done,2027-01-05,2027-01-13,5,Window-function funnel drop-off query runs in <100ms
+Figma 4-Frame Wireframe Kit & Design Tokens,M1: Data & Design Ready,Sprint 1,Cycle 1: Foundation,Product Designer,P0,Done,2027-01-04,2027-01-15,5,All 4 core frames + empty/error states signed off by PM
+Semantic Complaint Clustering Engine,M2: Verified AI Clustering,Sprint 2,Cycle 2: AI Core,AI/ML Eng,P0,In Progress,2027-01-18,2027-01-27,8,Clusters 500 reviews into themes with <10% uncategorized rate
+Deterministic Verbatim Quote Verifier,M2: Verified AI Clustering,Sprint 2,Cycle 2: AI Core,AI/ML Eng,P0,In Progress,2027-01-20,2027-01-29,8,Decision: Quarantine 0-quote AI claims; >=95% citation precision
+Cluster Inbox & Hallucination Quarantine UI,M2: Verified AI Clustering,Sprint 2,Cycle 2: AI Core,Frontend Eng,P0,In Progress,2027-01-25,2027-01-29,5,Green VERIFIED vs amber QUARANTINED badges; blocks unverified export
+SQL Screen Drop-Off Funnel Engine,M3: Prioritization Engine,Sprint 3,Cycle 3: Analytics & RICE,Data/SQL Eng,P0,Not Started,2027-02-01,2027-02-05,5,100% SQL reconciliation; flags OTP_Screen (48.5% quit) automatically
+Interactive RICE Prioritization Matrix,M3: Prioritization Engine,Sprint 3,Cycle 3: Analytics & RICE,Frontend Eng,P0,Not Started,2027-02-03,2027-02-12,8,Auto-seeds Reach from complaints + drop-offs; re-ranks <50ms
+Two-Proportion Z-Test A/B Validator,M3: Prioritization Engine,Sprint 3,Cycle 3: Analytics & RICE,Data/Frontend,P1,Not Started,2027-02-08,2027-02-12,6,Enforces n>=200 sample guardrail to prevent premature ship calls
+1-Click Jira / Linear / Notion Export,M4: Beta Launch,Sprint 4,Cycle 4: Launch & QA,Full Stack Eng,P1,Not Started,2027-02-15,2027-02-19,5,Decision: CSV/JSON/MD export for MVP (2-way OAuth in v1.1)
+AARRR Telemetry & 25-Case QA/Eval Suite,M4: Beta Launch,Sprint 4,Cycle 4: Launch & QA,QA / PM,P0,Not Started,2027-02-17,2027-02-24,6,0 P0/P1 bugs; P95 clustering latency <=8s; precision >=95%
+20-PM Closed Beta Pilot & Activation Readout,M4: Beta Launch,Sprint 4,Cycle 4: Launch & QA,Product Manager,P0,Not Started,2027-02-22,2027-02-26,5,>=65% beta PMs generate verified report within 15 mins
